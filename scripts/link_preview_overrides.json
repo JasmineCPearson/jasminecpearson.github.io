@@ -1,0 +1,45 @@
+{
+  "https://www.wsj.com/podcasts/minute-briefing": {
+    "title": "WSJ Minute Briefing",
+    "description": "A quick rundown of the day's top news from The Wall Street Journal.",
+    "site": "The Wall Street Journal"
+  },
+  "https://www.amazon.com/dp/B07HNLBZ4Y": {
+    "title": "FLYBIRD Adjustable Weight Bench",
+    "description": "A foldable, multi-purpose workout bench for full-body strength training at home.",
+    "site": "Amazon"
+  },
+  "https://www.amazon.com/dp/B07RFSSYBH": {
+    "title": "Atomic Habits by James Clear",
+    "description": "An easy and proven way to build good habits and break bad ones.",
+    "site": "Amazon"
+  },
+  "https://en.wikipedia.org/wiki/Ponyo": {
+    "title": "Ponyo",
+    "description": "2008 animated film written and directed by Hayao Miyazaki for Studio Ghibli.",
+    "site": "Wikipedia"
+  },
+  "https://www.youtube.com/watch?v=onnr_671uVw&list=PLzJVLNWKVr6ksDjycE7NpSptOlcaEP-jQ": {
+    "title": "Caleb Hammer: Financial Audit",
+    "description": "Caleb Hammer's YouTube series where he goes through guests' spending, debt, and budgets.",
+    "site": "YouTube"
+  },
+  "https://litebow.itch.io/crush-up": {
+    "description": "A 30-hour game jam platformer: climb a skyscraper to win back your office crush from your jetpack-wearing manager. Play in your browser."
+  },
+  "https://pages.github.coecis.cornell.edu/info3312-sp26/proj-02-cozy-quilts/": {
+    "title": "What Makes an NHL Offense Dangerous?",
+    "description": "INFO 3312 team project measuring shot quality with expected goals across 112,000+ NHL shot events.",
+    "site": "Cornell INFO 3312",
+    "image": "files/avalanche-canucks-offense-gif.gif"
+  },
+  "https://pages.github.coecis.cornell.edu/info3312-sp26/proj-mini-jcp348/": {
+    "title": "Digital vs. Physical Checkouts at the Seattle Public Library",
+    "description": "INFO 3312 mini-project on 350,000+ checkouts of the library's Top 500 Greatest Novels.",
+    "site": "Cornell INFO 3312",
+    "image": "images/after-book-plot.png"
+  },
+  "https://www.cornell.edu/": {
+    "site": "Cornell University"
+  }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me | Jasmine Pearson</title>
+  <meta name="description" content="About Jasmine Pearson: Cornell Information Science graduate, data scientist, digital artist, and game maker.">
+  <!-- Link preview (Open Graph / social cards) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jasmine Pearson">
+  <meta property="og:title" content="About Me | Jasmine Pearson">
+  <meta property="og:description" content="About Jasmine Pearson: Cornell Information Science graduate, data scientist, digital artist, and game maker.">
+  <meta property="og:url" content="https://jasminecpearson.github.io/about.html">
+  <meta property="og:image" content="https://jasminecpearson.github.io/images/share/preview-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jasmine Pearson in a Cornell graduation gown, beside the name Jasmine Pearson and the site address">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jasminecpearson.github.io/about.html">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{var t=localStorage.getItem("pref-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</head>
+<body data-page="about">
+
+<header class="header">
+  <nav class="nav">
+    <div class="logo">
+      <a href="./">Jasmine Pearson</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+    <ul class="menu">
+      <li><a href="./" data-nav="home">Home</a></li>
+      <li><a href="posts/" data-nav="posts">Posts</a></li>
+      <li><a href="projects.html" data-nav="projects">Projects</a></li>
+      <li><a href="about.html" data-nav="about">About Me</a></li>
+      <li><a href="resume.html" data-nav="resume">Resume &amp; Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="main">
+  <header class="page-header">
+    <h1>About Me</h1>
+  </header>
+
+  <section class="about-intro">
+    <figure class="hobby-photo">
+      <a href="images/me-breakfast-photo.jpg"><img src="images/web/me-breakfast-photo.jpg" alt="Jasmine smiling at a café table in Old Quebec City with a plate of French toast topped with fruit"></a>
+      <figcaption>Old Quebec City, Quebec</figcaption>
+    </figure>
+    <div class="prose">
+      <p>
+        Hi, I'm Jasmine! I graduated from <a href="https://www.cornell.edu/">Cornell University</a> in 2026
+        with a B.A. in Information Science and a minor in Biometry &amp; Statistics.
+      </p>
+      <p>
+        I like work that sits between data engineering and modeling: getting messy data into shape,
+        then turning it into something that tells a story to its audience. I'm currently at Spectrum,
+        building my expertise in data pipelines and corporate applications of data.
+      </p>
+      <p>
+        I'm from Westchester County, NY, but I'm always open to traveling.
+      </p>
+      <p>
+        Outside of work, I draw, make games, go to the gym, and explore all kinds of media.
+        Here's a bit of all of that.
+      </p>
+    </div>
+  </section>
+
+  <h2 class="section-title divider">Hobbies &amp; Interests</h2>
+
+  <div class="prose">
+    <h3 class="first-section">Art &amp; Illustration</h3>
+    <p>
+      I draw digital art and character designs. I made the art for
+      <a href="projects.html#crush-up">Crush Up</a> at a 30-hour game jam, and the sprites,
+      expressions, and contact icons for my <a href="projects.html#renpy-story">Ren'Py visual novel</a>.
+    </p>
+  </div>
+
+  <!--
+    Art carousel. In Chrome/Edge the arrows and thumbnail buttons are built by the browser
+    (CSS ::scroll-button and ::scroll-marker); elsewhere main.js adds them. To add a piece,
+    copy a <figure class="carousel-slide"> block and update its image, caption, and label.
+  -->
+  <div class="carousel" aria-roledescription="carousel" aria-label="My artwork">
+    <button class="carousel-btn prev" type="button" aria-label="Previous artwork">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="carousel-track" tabindex="0">
+      <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <a href="images/art/Mine1%20copy.jpg"><img src="images/art/Mine1%20copy.jpg" alt="Comic-style drawing of a crying woman with long blue-black hair in front of flames, captioned 'She felt sorrow for her fallen brothers and sisters.'" width="300" height="400"></a>
+        <figcaption>My Favorite AP Studio Art Piece</figcaption>
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+        <a href="images/art/digital2%20copy.jpg"><img src="images/art/digital2%20copy.jpg" alt="Digital painting of an anime character with white hair and round dark sunglasses against a glowing blue background" width="675" height="900"></a>
+        <figcaption>Anime Fan Art</figcaption>
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+        <a href="images/art/digital3%20copy.jpg"><img src="images/art/digital3%20copy.jpg" alt="Digital painting of a grinning gray creature with glowing red eyes against a pink and orange sky" width="636" height="900"></a>
+        <figcaption>The Big Bad Wolf</figcaption>
+      </figure>
+      <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+        <a href="images/art/fireandice%20copy.jpg"><img src="images/art/fireandice%20copy.jpg" alt="Abstract painting with icy blue streaks dripping down into red, orange, and yellow flames" width="300" height="400"></a>
+        <figcaption>Fire and Ice</figcaption>
+      </figure>
+    </div>
+    <button class="carousel-btn next" type="button" aria-label="Next artwork">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div class="carousel-dots"></div>
+  </div>
+
+  <div class="prose">
+    <h3>Reading &amp; Writing Stories</h3>
+    <p>
+      One of my favorite pastimes is building worlds and characters, and more recently, turning
+      those stories into things people can play, from game jam games to visual novels. It takes all
+      of my skills in art, writing, and programming to bring an experience to life, and I love the
+      challenge.
+    </p>
+      Even better than reading my own stories, I appreciate taking the time to read
+      other's stories in different media. I enjoy seeing the visual presentations
+      in manga and manwha stories, or the vivid descriptions in novels. 
+      I also like to read and listen to audiobooks to learn more about stoicism, better financial
+      habits, and productivity.
+     </p>
+
+    <h3>Fitness</h3>
+    <p>
+      I love working out, whether that's at home or at the gym. I mix strength training with
+      cardio and Pilates.
+    </p>
+
+    <h4>Home Setup</h4>
+    <ul>
+      <li><a href="https://corehomefitness.com/products/adjustable-dumbbell-set?variant=41752845615257">Core Home Fitness adjustable dumbbell set</a></li>
+      <li><a href="https://www.amazon.com/dp/B07HNLBZ4Y">FLYBIRD adjustable weight bench</a></li>
+      <li><a href="https://yesoulfitness.com/products/yesoul-g1-plus-24-hd-bike">Yesoul G1 Plus exercise bike</a></li>
+      <li>Pilates with <a href="https://www.youtube.com/c/movewithnicole">Move With Nicole</a> on YouTube</li>
+    </ul>
+
+    <h4>At the Gym</h4>
+    <ul>
+      <li>Spin classes</li>
+      <li>Rowing on a <a href="https://www.concept2.com/">Concept2</a></li>
+      <li>The elliptical</li>
+    </ul>
+
+    <h3>Favorite Pieces of Media</h3>
+
+    <h4>Productivity</h4>
+    <ul>
+      <li><a href="https://www.wsj.com/podcasts/minute-briefing">WSJ Minute Briefing</a> (podcast)</li>
+      <li><a href="https://www.youtube.com/watch?v=onnr_671uVw&amp;list=PLzJVLNWKVr6ksDjycE7NpSptOlcaEP-jQ">Caleb Hammer's Financial Audit series</a> (YouTube)</li>
+      <li><a href="https://www.amazon.com/dp/B07RFSSYBH"><em>Atomic Habits</em> by James Clear</a> (book)</li>
+    </ul>
+
+    <h4>Creativity</h4>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Ponyo"><em>Ponyo</em></a>, my favorite movie</li>
+      <li><a href="https://www.youtube.com/@ForgeLabs">ForgeLabs</a> (YouTube)</li>
+      <li><a href="https://www.youtube.com/@MrCreeps">Mr. Creeps</a> (YouTube)</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Jasmine Pearson</span> ·
+  <span>Hosted on <a href="https://pages.github.com/">GitHub Pages</a></span>
+</footer>
+
+<a href="#" id="top-link" class="top-link" aria-label="Back to top"><svg viewBox="0 0 12 6" fill="currentColor"><path d="M12 6H0l6-6z"/></svg></a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
