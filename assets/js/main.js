@@ -269,3 +269,25 @@
     update();
   });
 })();
+
+/* ---------- Projects: "View here" buttons ----------
+   Any .project with data-view-url gets a button under its description.
+   Optional data-view-label changes the text (default "View here").
+   Outside links open in a new tab; links within the site open in the same tab. */
+(() => {
+  document.querySelectorAll(".project[data-view-url]").forEach((project) => {
+    const url = project.dataset.viewUrl;
+    const external = new URL(url, location.href).origin !== location.origin;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "button view-btn";
+    btn.textContent = (project.dataset.viewLabel || "View here") + (external ? " ↗" : " →");
+    if (external) btn.setAttribute("aria-label", btn.textContent.slice(0, -2) + " (opens in a new tab)");
+    btn.addEventListener("click", () => {
+      if (external) window.open(url, "_blank", "noopener");
+      else location.href = url;
+    });
+    const desc = project.querySelector("p");
+    (desc || project.querySelector(".meta")).after(btn);
+  });
+})();
