@@ -185,12 +185,18 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--primary); }
 .toc a:hover { text-decoration: underline; }
 
 .post-content { color: var(--content); }
-.post-content h2 { font-size: 28px; margin: 40px 0 16px; }
+.post-content h2 { font-size: 28px; margin: 40px 0 16px; clear: both; }
 .post-content h3 { font-size: 22px; margin: 28px 0 12px; }
 .post-content p { margin: 0 0 20px; }
+.post-content p a { text-decoration: underline; text-underline-offset: 3px; }
+.post-content p a:hover { color: var(--primary); }
+.post-content .post-icon { float: right; margin: 0 0 12px 20px; }
+.post-content .post-icon img { width: 140px; height: auto; margin: 0; background: #fff; border-radius: 12px; }
+@media (max-width: 600px) { .post-content .post-icon img { width: 100px; } }
 .post-content img { margin: 20px auto; border-radius: 4px; }
 .post-content figure { margin: 24px 0; }
 .post-content figcaption { text-align: center; color: var(--secondary); font-size: 15px; }
+.post-content .gallery img { margin: 0; }
 
 .post-content blockquote {
   margin: 20px 0;
