@@ -775,3 +775,21 @@ body[data-page="about"] .prose h4 + ul { margin-top: 4px; }
 
 /* ---------- Projects: "View here" buttons (added by main.js) ---------- */
 .view-btn { cursor: pointer; font: inherit; font-size: 15px; margin: 2px 0 14px; }
+
+/* ---------- Page-load fade-in ----------
+   Each top-level block in <main> fades in and rises slightly, one after another.
+   "backwards" applies the starting state only during the delay and animation,
+   so nothing keeps a transform afterward (sticky sidebars keep working). */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+.main > * { animation: fade-in-up 0.6s ease-out backwards; }
+.main > :nth-child(2) { animation-delay: 0.08s; }
+.main > :nth-child(3) { animation-delay: 0.16s; }
+.main > :nth-child(4) { animation-delay: 0.24s; }
+.main > :nth-child(5) { animation-delay: 0.32s; }
+.main > :nth-child(n+6) { animation-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .main > * { animation: none; }
+}
