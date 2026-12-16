@@ -73,8 +73,9 @@
   if (sideLinks.length) {
     const groups = [...document.querySelectorAll(".project-group")];
     const update = () => {
-      let current = groups[0];
-      groups.forEach((g) => {
+      const shown = groups.filter((g) => !g.hidden); // skip sections emptied by a filter
+      let current = shown[0] || groups[0];
+      shown.forEach((g) => {
         if (g.getBoundingClientRect().top < window.innerHeight * 0.35) current = g;
       });
       sideLinks.forEach((a) => {
@@ -289,5 +290,149 @@
     });
     const desc = project.querySelector("p");
     (desc || project.querySelector(".meta")).after(btn);
+  });
+})();
+
+/* ---------- Projects: "Read more" for long descriptions ----------
+   A project's first paragraph is cut to 4 lines; a button shows the rest.
+   Short paragraphs that already fit get no button. */
+(() => {
+  const descs = [...document.querySelectorAll(".project > p:first-of-type, .project-text > p:first-of-type")];
+  const fit = () => {
+    descs.forEach((p) => {
+      if (p.dataset.expanded === "true" || !p.offsetParent) return; // skip open or filtered-out cards
+      p.classList.add("is-clamped");
+      const overflowing = p.scrollHeight > p.clientHeight + 2;
+      let btn = p.nextElementSibling?.classList.contains("read-more") ? p.nextElementSibling : null;
+      if (!overflowing) {
+        p.classList.remove("is-clamped");
+        btn?.remove();
+        return;
+      }
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "read-more";
+        btn.textContent = "Read more";
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", () => {
+          const open = p.dataset.expanded !== "true";
+          p.dataset.expanded = String(open);
+          p.classList.toggle("is-clamped", !open);
+          btn.textContent = open ? "Show less" : "Read more";
+          btn.setAttribute("aria-expanded", String(open));
+        });
+        p.after(btn);
+      }
+    });
+  };
+  if (descs.length) {
+    fit();
+    let t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fit, 150); });
+  }
+})();
+
+/* ---------- Projects: filter buttons ----------
+   Each button's data-filter matches a word in a project's data-tags
+   ("all" shows everything). Sections with no matching projects are hidden,
+   along with their sidebar links. The choice is kept in the URL (?filter=ai)
+   so a filtered view can be shared. */
+(() => {
+  const bar = document.querySelector(".project-filters");
+  if (!bar) return;
+  const buttons = [...bar.querySelectorAll("button[data-filter]")];
+  const projects = [...document.querySelectorAll(".project[data-tags]")];
+  const groups = [...document.querySelectorAll(".project-group")];
+  const status = document.querySelector(".filter-status");
+
+  const apply = (filter) => {
+    if (!buttons.some((b) => b.dataset.filter === filter)) filter = "all";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+
+    let count = 0;
+    projects.forEach((p) => {
+      const show = filter === "all" || p.dataset.tags.split(/\s+/).includes(filter);
+      p.hidden = !show;
+      if (show) count++;
+      const link = document.querySelector(`.project-sidebar a[href="#${p.id}"]`);
+      if (link) link.parentElement.hidden = !show;
+    });
+
+    groups.forEach((g) => {
+      const empty = !g.querySelector(".project:not([hidden])");
+      g.hidden = empty;
+      const side = document.querySelector(`.project-sidebar .side-section[href="#${g.id}"]`);
+      if (side) {
+        side.hidden = empty;
+        if (side.nextElementSibling?.tagName === "UL") side.nextElementSibling.hidden = empty;
+      }
+    });
+
+    if (status) {
+      const label = buttons.find((b) => b.dataset.filter === filter).textContent;
+      status.textContent = filter === "all" ? "" : `Showing ${count} of ${projects.length} projects: ${label}`;
+    }
+
+    const url = new URL(location.href);
+    if (filter === "all") url.searchParams.delete("filter");
+    else url.searchParams.set("filter", filter);
+    history.replaceState(null, "", url);
+    window.dispatchEvent(new Event("scroll")); // refresh the sidebar highlight
+    window.dispatchEvent(new Event("resize")); // re-check "Read more" on cards just shown
+  };
+
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-filter]");
+    if (b) apply(b.dataset.filter);
+  });
+  apply(new URLSearchParams(location.search).get("filter") || "all");
+})();
+
+/* ---------- Image lightbox ----------
+   Any link that wraps an image and points to an image file opens that file
+   enlarged on top of the page instead of leaving the site. Close it with
+   the × button, the Esc key, or a click outside the picture.
+   Ctrl/Cmd-click still opens the image in a new tab. */
+(() => {
+  const isImage = /\.(png|jpe?g|gif|webp|avif|svg)(\?.*)?$/i;
+  const links = [...document.querySelectorAll("a[href]")].filter(
+    (a) => a.querySelector("img") && isImage.test(new URL(a.href, location.href).pathname)
+  );
+  if (!links.length || typeof HTMLDialogElement !== "function") return;
+
+  const box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Enlarged image");
+  box.innerHTML =
+    '<button type="button" class="lightbox-close" aria-label="Close image">&times;</button>' +
+    '<figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(box);
+  const big = box.querySelector("img");
+  const cap = box.querySelector("figcaption");
+
+  const close = () => box.close();
+  box.querySelector(".lightbox-close").addEventListener("click", close);
+  // A click on the dark backdrop (the dialog itself, not its picture) closes it
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.tagName === "FIGURE") close(); });
+  box.addEventListener("close", () => { big.removeAttribute("src"); document.body.classList.remove("lightbox-open"); });
+
+  links.forEach((a) => {
+    a.classList.add("zoomable");
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const thumb = a.querySelector("img");
+      big.src = thumb.currentSrc || thumb.src; // show the loaded copy right away…
+      const full = new Image();
+      full.onload = () => { if (box.open) big.src = a.href; }; // …then swap in the full-size file
+      full.src = a.href;
+      big.alt = thumb.alt;
+      const caption = a.closest("figure")?.querySelector("figcaption");
+      cap.textContent = caption ? caption.textContent : "";
+      cap.hidden = !caption;
+      document.body.classList.add("lightbox-open");
+      box.showModal();
+    });
   });
 })();

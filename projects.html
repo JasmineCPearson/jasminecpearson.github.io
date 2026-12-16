@@ -72,10 +72,20 @@
     </aside>
 
     <div class="projects-content">
+      <!-- Filters: each button's data-filter matches a word in a project's data-tags. -->
+      <div class="project-filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="data" aria-pressed="false">Data &amp; analysis</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+        <button type="button" data-filter="web" aria-pressed="false">Web apps</button>
+        <button type="button" data-filter="games" aria-pressed="false">Games</button>
+      </div>
+      <p class="filter-status" aria-live="polite"></p>
+
       <section class="project-group" id="current">
         <h2>Current Projects</h2>
 
-        <div class="project" id="ml-healthcare">
+        <div class="project" id="ml-healthcare" data-tags="data ai">
           <h3>Machine Learning in Healthcare</h3>
           <div class="meta">Personal project · Machine learning, data visualization · In planning</div>
           <p>
@@ -133,61 +143,73 @@
           <a href="https://github.com/stars/JasmineCPearson/lists/undergrad-projects">Undergrad projects list</a>
         </p>
 
-        <div class="project" id="schedulersync" data-view-url="https://github.com/JasmineCPearson/cornell-schedulersync" data-view-label="View code here">
-          <h3>SchedulerSync: A Course-Planning Assistant</h3>
-          <div class="meta">Cornell AI &amp; Business course · Team of 2 · React, TypeScript, FastAPI, Python · 2026</div>
-          <p>
-            For our final project in AI &amp; Business, my partner and I built a course-planning web app for
-            Cornell students signing up for next semester's classes, after hearing plenty of complaints about
-            the current scheduling tools. Students upload their transcript or log past classes by hand, set
-            priorities like "finish my language requirement" or "no Friday classes," and get ranked course
-            recommendations plus several draft schedules. Each option is checked against prerequisites, time
-            conflicts, and a credit cap, then shown on a weekly timetable. Every recommended class comes with
-            a short description and a difficulty rating built from Rate My Professors and Reddit data. An
-            advisor view tracks progress toward Information Science degree requirements, giving students a
-            roadmap to graduation. Built with a React and TypeScript front end and a FastAPI back end.
-          </p>
-          <figure class="project-figure">
-            <video controls preload="none" playsinline poster="images/web/schedulersync-poster.jpg" width="1440" height="778">
-              <source src="files/schedulersync-demo.mp4" type="video/mp4">
-              <a href="files/schedulersync-demo.mp4">Download the demo video</a>
-            </video>
-            <figcaption>Demo walkthrough of SchedulerSync (2½ min).</figcaption>
-          </figure>
+        <div class="project" id="schedulersync" data-tags="web ai" data-view-url="https://github.com/JasmineCPearson/cornell-schedulersync" data-view-label="View code here">
+          <div class="project-text">
+            <h3>SchedulerSync: A Course-Planning Assistant</h3>
+            <div class="meta">Cornell AI &amp; Business course · Team of 2 · React, TypeScript, FastAPI, Python · 2026</div>
+            <p>
+              For our final project in AI &amp; Business, my partner and I built a course-planning web app for
+              Cornell students signing up for next semester's classes, after hearing plenty of complaints about
+              the current scheduling tools. Students upload their transcript or log past classes by hand, set
+              priorities like "finish my language requirement" or "no Friday classes," and get ranked course
+              recommendations plus several draft schedules. Each option is checked against prerequisites, time
+              conflicts, and a credit cap, then shown on a weekly timetable. Every recommended class comes with
+              a short description and a difficulty rating built from Rate My Professors and Reddit data. An
+              advisor view tracks progress toward Information Science degree requirements, giving students a
+              roadmap to graduation. Built with a React and TypeScript front end and a FastAPI back end.
+            </p>
+          </div>
+          <div class="project-media">
+            <figure class="project-figure">
+              <video controls preload="none" playsinline poster="images/web/schedulersync-poster.jpg" width="1440" height="778">
+                <source src="files/schedulersync-demo.mp4" type="video/mp4">
+                <a href="files/schedulersync-demo.mp4">Download the demo video</a>
+              </video>
+              <figcaption>Demo walkthrough of SchedulerSync (2½ min).</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="project" id="nhl-offense" data-view-url="https://pages.github.coecis.cornell.edu/info3312-sp26/proj-02-cozy-quilts/">
-          <h3>What Makes an NHL Offense Dangerous?</h3>
-          <div class="meta">Cornell INFO 3312 · Team project · R, ggplot2, gganimate, ggiraph, Quarto · 2026</div>
-          <p>
-            Used 112,000+ shot events from the 2022–23 NHL season to look past shot totals and measure shot
-            quality with expected goals (xG). Built rink maps of shot location and danger, compared power play
-            with even-strength chances, and animated a case study of the Avalanche vs. the Canucks. Shots from
-            within 25 feet averaged about 12% xG, compared with under 3% from 45+ feet.
-          </p>
-          <figure class="project-figure">
-            <img src="files/avalanche-canucks-offense-gif.gif" alt="Animated rink maps showing where the Colorado Avalanche and Vancouver Canucks most often shoot and score from" loading="lazy" width="900" height="650">
-            <figcaption>Animated case study: the Avalanche's and Canucks' most common shot and goal locations.</figcaption>
-          </figure>
+        <div class="project" id="nhl-offense" data-tags="data" data-view-url="https://pages.github.coecis.cornell.edu/info3312-sp26/proj-02-cozy-quilts/">
+          <div class="project-text">
+            <h3>What Makes an NHL Offense Dangerous?</h3>
+            <div class="meta">Cornell INFO 3312 · Team project · R, ggplot2, gganimate, ggiraph, Quarto · 2026</div>
+            <p>
+              Used 112,000+ shot events from the 2022–23 NHL season to look past shot totals and measure shot
+              quality with expected goals (xG). Built rink maps of shot location and danger, compared power play
+              with even-strength chances, and animated a case study of the Avalanche vs. the Canucks. Shots from
+              within 25 feet averaged about 12% xG, compared with under 3% from 45+ feet.
+            </p>
+          </div>
+          <div class="project-media">
+            <figure class="project-figure">
+              <a href="files/avalanche-canucks-offense-gif.gif"><img src="files/avalanche-canucks-offense-gif.gif" alt="Animated rink maps showing where the Colorado Avalanche and Vancouver Canucks most often shoot and score from" loading="lazy" width="900" height="650"></a>
+              <figcaption>Animated case study: the Avalanche's and Canucks' most common shot and goal locations.</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="project" id="seattle-library" data-view-url="https://pages.github.coecis.cornell.edu/info3312-sp26/proj-mini-jcp348/">
-          <h3>Digital vs. Physical Checkouts at the Seattle Public Library</h3>
-          <div class="meta">Cornell INFO 3312 · Mini-project · R, tidyverse, ggplot2 · 2026</div>
-          <p>
-            Analyzed 350,000+ checkout records for the library's "Top 500 Greatest Novels" (2006–2025) to see how
-            publication year relates to whether readers borrow digital or physical copies. Digital checkouts
-            jumped in 2020 during pandemic closures, and physical borrowing has been recovering since.
-          </p>
-          <div class="figure-pair">
-            <figure>
-              <a href="images/before-book-plot.png"><img src="images/web/before-book-plot.png" alt="Hand-drawn sketch of digital and physical checkouts across book rank" loading="lazy"></a>
-              <figcaption>Before: my first hand-drawn sketch of the idea.</figcaption>
-            </figure>
-            <figure>
-              <a href="images/after-book-plot.png"><img src="images/after-book-plot.png" alt="Line plot of digital and physical checkouts by publication year, with digital peaking around 2020" loading="lazy"></a>
-              <figcaption>After: the final plot made in R with ggplot2.</figcaption>
-            </figure>
+        <div class="project" id="seattle-library" data-tags="data" data-view-url="https://pages.github.coecis.cornell.edu/info3312-sp26/proj-mini-jcp348/">
+          <div class="project-text">
+            <h3>Digital vs. Physical Checkouts at the Seattle Public Library</h3>
+            <div class="meta">Cornell INFO 3312 · Mini-project · R, tidyverse, ggplot2 · 2026</div>
+            <p>
+              Analyzed 350,000+ checkout records for the library's "Top 500 Greatest Novels" (2006–2025) to see how
+              publication year relates to whether readers borrow digital or physical copies. Digital checkouts
+              jumped in 2020 during pandemic closures, and physical borrowing has been recovering since.
+            </p>
+          </div>
+          <div class="project-media">
+            <div class="figure-pair">
+              <figure>
+                <a href="images/before-book-plot.png"><img src="images/web/before-book-plot.png" alt="Hand-drawn sketch of digital and physical checkouts across book rank" loading="lazy"></a>
+                <figcaption>Before: my first hand-drawn sketch of the idea.</figcaption>
+              </figure>
+              <figure>
+                <a href="images/after-book-plot.png"><img src="images/after-book-plot.png" alt="Line plot of digital and physical checkouts by publication year, with digital peaking around 2020" loading="lazy"></a>
+                <figcaption>After: the final plot made in R with ggplot2.</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
@@ -195,59 +217,71 @@
       <section class="project-group" id="hobby">
         <h2>Hobby Projects</h2>
 
-        <div class="project" id="health-tracker" data-view-url="https://jasminecpearson.github.io/health-tracking-mini-project/" data-view-label="Try it here">
-          <h3>Fuel · Move · Flow: A Private Health Tracker</h3>
-          <div class="meta">Personal project · Built with Claude · HTML, CSS, JavaScript · 2026</div>
-          <p>
-            A free health tracker that runs entirely in your browser: no account, no server, and no
-            tracking, so your entries never leave your device. Log food, water, workouts, weigh-ins, and
-            your cycle in one place, then see how they connect on charts from one week to one year. It
-            also includes a grocery list linked to 27 simple high-protein meals, filters for allergies and
-            diets, a calorie goal calculated from your height, age, and weight, and a period and pill
-            tracker with a summary you can share with your doctor. It can be added to your phone's
-            home screen like an app. I built it with Claude in an afternoon
-            (<a href="posts/health-tracker-with-claude.html">read the post</a> ·
-            <a href="https://github.com/JasmineCPearson/health-tracking-mini-project">view the code</a>).
-          </p>
-          <figure class="project-figure">
-            <a href="https://jasminecpearson.github.io/health-tracking-mini-project/"><img src="images/web/health-tracker-screenshot.jpg" alt="Fuel · Move · Flow Overview tab in dark mode, with a privacy banner, tabs for Overview, Today, Groceries and Move, time-range buttons, and empty summary cards for calories, protein, water, workouts and fiber" loading="lazy" width="1440" height="847"></a>
-            <figcaption>The Overview tab before any data is logged.</figcaption>
-          </figure>
+        <div class="project" id="health-tracker" data-tags="web ai" data-view-url="https://jasminecpearson.github.io/health-tracking-mini-project/" data-view-label="Try it here">
+          <div class="project-text">
+            <h3>Fuel · Move · Flow: A Private Health Tracker</h3>
+            <div class="meta">Personal project · Built with Claude · HTML, CSS, JavaScript · 2026</div>
+            <p>
+              A free health tracker that runs entirely in your browser: no account, no server, and no
+              tracking, so your entries never leave your device. Log food, water, workouts, weigh-ins, and
+              your cycle in one place, then see how they connect on charts from one week to one year. It
+              also includes a grocery list linked to 27 simple high-protein meals, filters for allergies and
+              diets, a calorie goal calculated from your height, age, and weight, and a period and pill
+              tracker with a summary you can share with your doctor. It can be added to your phone's
+              home screen like an app. I built it with Claude in an afternoon
+              (<a href="posts/health-tracker-with-claude.html">read the post</a> ·
+              <a href="https://github.com/JasmineCPearson/health-tracking-mini-project">view the code</a>).
+            </p>
+          </div>
+          <div class="project-media">
+            <figure class="project-figure">
+              <a href="images/health-tracker-screenshot.png"><img src="images/web/health-tracker-screenshot.jpg" alt="Fuel · Move · Flow Overview tab in dark mode, with a privacy banner, tabs for Overview, Today, Groceries and Move, time-range buttons, and empty summary cards for calories, protein, water, workouts and fiber" loading="lazy" width="1440" height="847"></a>
+              <figcaption>The Overview tab before any data is logged.</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="project" id="crush-up" data-view-url="https://litebow.itch.io/crush-up" data-view-label="Play here">
-          <h3>Crush Up</h3>
-          <div class="meta">Cornell DGA Spring 2024 30-Hour Game Jam · Team of 3 · Art · Unity · 2024</div>
-          <p>
-            A browser platformer made in 30 hours: your manager has stolen your office crush and escaped
-            with a jetpack, so you climb a skyscraper to get her back. I created the game's art with
-            Zahra Khadir, and Liam Giraldo did the programming.
-          </p>
-          <figure class="project-figure">
-            <a href="https://litebow.itch.io/crush-up"><img src="images/crush-up-screenshot.png" alt="Crush Up pixel-art title screen with a hammer and heart logo and a Play button" loading="lazy" width="1284" height="716"></a>
-            <figcaption>Crush Up's title screen.</figcaption>
-          </figure>
+        <div class="project" id="crush-up" data-tags="games" data-view-url="https://litebow.itch.io/crush-up" data-view-label="Play here">
+          <div class="project-text">
+            <h3>Crush Up</h3>
+            <div class="meta">Cornell DGA Spring 2024 30-Hour Game Jam · Team of 3 · Art · Unity · 2024</div>
+            <p>
+              A browser platformer made in 30 hours: your manager has stolen your office crush and escaped
+              with a jetpack, so you climb a skyscraper to get her back. I created the game's art with
+              Zahra Khadir, and Liam Giraldo did the programming.
+            </p>
+          </div>
+          <div class="project-media">
+            <figure class="project-figure">
+              <a href="images/crush-up-screenshot.png"><img src="images/crush-up-screenshot.png" alt="Crush Up pixel-art title screen with a hammer and heart logo and a Play button" loading="lazy" width="1284" height="716"></a>
+              <figcaption>Crush Up's title screen.</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="project" id="renpy-story" data-view-url="posts/renpy-progress.html" data-view-label="Read the progress post here">
-          <h3>Ren'Py Visual Novel</h3>
-          <div class="meta">Personal project · Ren'Py, Python</div>
-          <p>
-            Turned a written story into a playable visual novel in Ren'Py, adapting the narrative into
-            scripted scenes, character dialogue, and player choices. Much of the story is told through
-            in-game text dialogue, with custom character sprites, expressions, and contact icons. I used
-            ElevenLabs to generate the game's audio, with a sample provided below.
-          </p>
-          <figure class="project-figure">
-            <a href="images/renpy-game-pics/texting-game-screenshot.png"><img src="images/web/texting-game-screenshot.png" alt="Ren'Py game screen showing a text-message conversation between Meadow and Oscar on a phone" loading="lazy"></a>
-            <figcaption>In-game texting scene.</figcaption>
-          </figure>
-          <figure class="project-audio">
-            <audio controls preload="none" src="files/seaside%20copy.mp3">
-              <a href="files/seaside%20copy.mp3">Download the audio clip</a>
-            </audio>
-            <figcaption>"Seaside": in-game audio I generated with ElevenLabs for the game.</figcaption>
-          </figure>
+        <div class="project" id="renpy-story" data-tags="games ai" data-view-url="posts/renpy-progress.html" data-view-label="Read the progress post here">
+          <div class="project-text">
+            <h3>Ren'Py Visual Novel</h3>
+            <div class="meta">Personal project · Ren'Py, Python</div>
+            <p>
+              Turned a written story into a playable visual novel in Ren'Py, adapting the narrative into
+              scripted scenes, character dialogue, and player choices. Much of the story is told through
+              in-game text dialogue, with custom character sprites, expressions, and contact icons. I used
+              ElevenLabs to generate the game's audio; you can listen to a sample here.
+            </p>
+          </div>
+          <div class="project-media">
+            <figure class="project-figure">
+              <a href="images/renpy-game-pics/texting-game-screenshot.png"><img src="images/web/texting-game-screenshot.png" alt="Ren'Py game screen showing a text-message conversation between Meadow and Oscar on a phone" loading="lazy"></a>
+              <figcaption>In-game texting scene.</figcaption>
+            </figure>
+            <figure class="project-audio">
+              <audio controls controlslist="nodownload noplaybackrate" disableremoteplayback preload="none" src="files/seaside%20copy.mp3">
+                <a href="files/seaside%20copy.mp3">Download the audio clip</a>
+              </audio>
+              <figcaption>"Seaside": in-game audio I generated with ElevenLabs for the game.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
     </div>
