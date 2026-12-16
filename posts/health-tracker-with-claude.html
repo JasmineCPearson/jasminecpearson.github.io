@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Built a Private Health Tracker with Claude in an Afternoon | Jasmine Pearson</title>
+  <meta name="description" content="How I built a health tracker with Claude that keeps my data on my own device, and why I still think a dietitian and a doctor should make the final call.">
+  <!-- Link preview (Open Graph / social cards) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jasmine Pearson">
+  <meta property="og:title" content="I Built a Private Health Tracker with Claude in an Afternoon">
+  <meta property="og:description" content="How I built a health tracker with Claude that keeps my data on my own device, and why I still think a dietitian and a doctor should make the final call.">
+  <meta property="og:url" content="https://jasminecpearson.github.io/posts/health-tracker-with-claude.html">
+  <meta property="og:image" content="https://jasminecpearson.github.io/images/share/preview-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jasmine Pearson in a Cornell graduation gown, beside the name Jasmine Pearson and the site address">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jasminecpearson.github.io/posts/health-tracker-with-claude.html">
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>try{var t=localStorage.getItem("pref-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</head>
+<body data-page="posts">
+
+<header class="header">
+  <nav class="nav">
+    <div class="logo">
+      <a href="../">Jasmine Pearson</a>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+    <ul class="menu">
+      <li><a href="../" data-nav="home">Home</a></li>
+      <li><a href="./" data-nav="posts">Posts</a></li>
+      <li><a href="../projects.html" data-nav="projects">Projects</a></li>
+      <li><a href="../about.html" data-nav="about">About Me</a></li>
+      <li><a href="../resume.html" data-nav="resume">Resume &amp; Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="main">
+  <article>
+    <header class="post-header">
+      <h1 class="post-title">I Built a Private Health Tracker with Claude in an Afternoon</h1>
+      <div class="post-meta">
+        Date: December 16, 2026 &nbsp;|&nbsp; Estimated Reading Time: <span id="reading-time">4 min</span> &nbsp;|&nbsp; Author: Jasmine Pearson
+      </div>
+    </header>
+
+    <!-- Table of contents: filled in automatically from the h2/h3 headings below -->
+    <details class="toc" open>
+      <summary>Table of Contents</summary>
+      <ul id="toc-list"></ul>
+    </details>
+
+    <!--
+      DRAFT: this is a starting point. Rewrite anything in your own words, and fill in
+      the spots marked "[...]" with your own details before publishing.
+    -->
+    <div class="post-content">
+      <p>
+        As someone who continues to deal with one health challenge after another, 
+        I've identified a common denominator. When I am dealing with one problem, it will 
+        take me months to figure out what the root cause of the problem is, then it
+        takes months and several tests to see a doctor or receive the care that can actually 
+        help me out. I'm going to call this human loop that is worse than being on the phone with an 
+        unfinished AI customer service agent the "Women's Unknown and Uncared for Loop." There's a chance
+        that it could be irrelevant to my sex-at-birth (Female), or irrelevant to it being a loop
+        and just being a process to begin with, but I refuse to believe that some problems
+        need to go on for 8+ years before they are even taken remotely seriously by your doctor(s).
+        </p>
+        <p>
+         So one afternoon I sat down with
+        <a href="https://claude.ai">Claude</a> and built my own app that can track several verticals of 
+        my health data, in order to identify potential things that my doctors may have missed:
+        <a href="https://jasminecpearson.github.io/health-tracking-mini-project/">Fuel · Move · Flow</a>.
+      </p>
+
+      <figure>
+        <a href="../images/health-tracker-screenshot.png"><img src="../images/web/health-tracker-screenshot.jpg" alt="Fuel · Move · Flow Overview tab in dark mode, with a privacy banner, tabs for Overview, Today, Groceries and Move, and summary cards for calories, protein, water, workouts and fiber" loading="lazy" width="1440" height="847"></a>
+        <figcaption>The Overview tab, before any data is logged.</figcaption>
+      </figure>
+
+      <h2>Why I wanted my own tracker</h2>
+      <p>
+        Health data is some of the most personal data there is: what you eat, what you weigh, when
+        your period starts, how you're feeling that day. Many apps store that on their own servers,
+        and some share it with advertisers or data brokers. I didn't want to keep reading privacy
+        policies to find out which kind of app I was using.
+      </p>
+      <p>
+        I personally use apps that are less likely to do that such as Nourish and FitBod to track my
+        calories and fitness journey. But, my OBGYN said I should start tracking my period trends, and
+        share the symptoms I am having, and rarely are the apps are free, and will sell my data anyway!
+        <a href="https://www.bbc.com/future/article/20260715-how-period-trackers-share-womens-private-details">How period trackers share your private details - BBC</a> 
+      </p>
+
+      <h2>How the afternoon went</h2>
+      <p>
+        I didn't hand Claude a spec and walk away. It felt more like working with a fast, patient
+        partner. I described what I wanted, looked at what it built, and kept asking for changes:
+        "add features to track the user's mood," "help them create a grocery list with intentional meals," 
+        "hide meals I'm allergic to," "the calorie goal shouldn't show up until it actually knows my height and weight." 
+        I made the calls about what the app should do and how it should feel, and Claude did most of the typing.
+      </p>
+      <p>
+        By the end of the day I had an app with:
+      </p>
+      <ul>
+        <li><strong>Today:</strong> calories, protein, fiber, water, exercise, and a short daily check-in.</li>
+        <li><strong>Move:</strong> workouts by type, minutes, and intensity, with calories burned estimated from your weight.</li>
+        <li><strong>Overview:</strong> charts from one week to one year, plus a Body &amp; BMI view.</li>
+        <li><strong>Period &amp; pill:</strong> a calendar, a pill-pack tracker, and a summary you can copy for your doctor.</li>
+        <li><strong>Groceries:</strong> a shopping list linked to 27 simple meals, a budget tracker, and allergy and diet filters.</li>
+      </ul>
+      <p>
+        What surprised me most was how much the app understood. I told Claude which birth control
+        pill I take to manage my hormones, and it built a 28-day pack tracker around it. The tracker
+        knows which days are active pills and which are inert, tells me what to expect during the
+        placebo days, and reminds me when to start my next pack.
+      </p>
+
+      <figure>
+        <a href="../images/pill-tracker-screenshot.png"><img src="../images/web/pill-tracker-screenshot.jpg" alt="Fuel · Move · Flow Period &amp; pill tab showing a 28-day pill pack grid, with days 1 to 24 in pink, day 25 highlighted as the current white inert pill, and a note about what to expect on white pill days and when to start the next pack" loading="lazy" width="1440" height="896"></a>
+        <figcaption>The Period &amp; pill tab: day 25 of my pack, with a note on what's normal this week.</figcaption>
+      </figure>
+
+      <h2>My data stays mine</h2>
+      <p>
+        This is the part I care about most. Fuel · Move · Flow has no account, no server, no
+        analytics, and no cookies. Everything is saved in the browser on your own device, so
+        there's nothing for me, or anyone else, to collect or sell. The trade-off is that your data
+        doesn't sync between devices, and clearing your browser's site data erases it. For me,
+        that's worth it. You don't have to take my word for it, either: the
+        <a href="https://github.com/JasmineCPearson/health-tracking-mini-project">source code is on GitHub</a>,
+        so anyone can check exactly what the app does with their data.
+      </p>
+
+      <h2>Better than some apps? Arguably.</h2>
+      <p>
+        I'm biased, but I think it holds up well next to a lot of apps people use every day. It's
+        built around the things I actually track, in one place, without ads or paywalls. And
+        because it's mine, if I want a new feature, I can add it. It also works on my phone: open
+        the site and choose <em>Add to Home Screen</em>, and it opens full screen with its own icon,
+        just like an app.
+      </p>
+
+      <h2>Why it doesn't replace a dietitian or a doctor</h2>
+      <p>
+        Building this didn't make me think AI is coming for people's jobs. If anything, it showed
+        me where the line is. The app can count calories and estimate a goal using a standard
+        equation, but it doesn't know my medical history, my labs, or how my body actually
+        responds to what I eat. Those numbers are estimates, not advice.
+      </p>
+      <p>
+        A registered dietitian should still make the final call on what and how much I eat. A
+        doctor should still run the tests to find real deficiencies, like low iron or vitamin D,
+        and tell me where I can actually improve my health. What the app can do is make those
+        conversations better: I can show up with weeks of real data and a summary ready to share,
+        instead of trying to remember what I ate last Tuesday.
+      </p>
+      <p>
+        That's how I see tools like Claude in general. They help me build things faster and keep
+        better records, and the people with the training still make the decisions. And in the future,
+        tools like this can potentially bridge some of those time gaps that make medical care for women
+        like me less accessible every day.
+      </p>
+
+      <h2>Try it</h2>
+      <p>
+        You can try <a href="https://jasminecpearson.github.io/health-tracking-mini-project/">Fuel · Move · Flow</a>
+        right now in your browser. Tap <em>Fill with sample data</em> to see the charts with four
+        weeks of made-up entries, then remove them in Settings. You can also find it on my
+        <a href="../projects.html#health-tracker">Projects page</a>, or browse the code in its
+        <a href="https://github.com/JasmineCPearson/health-tracking-mini-project">GitHub repository</a>.
+      </p>
+    </div>
+
+    <nav class="post-nav">
+      <a href="./">← All posts</a>
+      <a href="#">Back to top ↑</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Jasmine Pearson</span> ·
+  <span>Hosted on <a href="https://pages.github.com/">GitHub Pages</a></span>
+</footer>
+
+<a href="#" id="top-link" class="top-link" aria-label="Back to top"><svg viewBox="0 0 12 6" fill="currentColor"><path d="M12 6H0l6-6z"/></svg></a>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -10,11 +10,22 @@
     "site": "Wikipedia",
     "image": "https://upload.wikimedia.org/wikipedia/en/5/51/Ponyo.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
   },
+  "https://github.com/JasmineCPearson/health-tracking-mini-project": {
+    "title": "GitHub - JasmineCPearson/health-tracking-mini-project: An afternoon project I created for myself, and to test…",
+    "description": "An afternoon project I created for myself, and to test the limits of AI side quest abilities - JasmineCPearson/health-tracking-mini-project",
+    "site": "GitHub",
+    "image": "https://opengraph.githubassets.com/5aa4542148d79ce613b283954262434aae098afb12a110120404a37c8400b3ab/JasmineCPearson/health-tracking-mini-project"
+  },
   "https://github.com/stars/JasmineCPearson/lists/undergrad-projects": {
     "title": "JasmineCPearson's list / 🐻 Undergrad Projects",
     "description": "Projects and Code Written during Cornell University Undergrad by Jasmine Pearson (And other Cornellians)",
     "site": "GitHub",
     "image": "https://opengraph.githubassets.com/356e4ee9cdd9eda4926d88a0dd29302e054d1ee401c8310de09dfcf375033153/stars/JasmineCPearson/lists/undergrad-projects"
+  },
+  "https://jasminecpearson.github.io/health-tracking-mini-project/": {
+    "title": "Fuel · Move · Flow",
+    "description": "A free, private health tracker that runs in your browser: food, water, workouts, body composition and your cycle.",
+    "site": "jasminecpearson.github.io"
   },
   "https://litebow.itch.io/crush-up": {
     "title": "Crush Up by litebow, notzxhra, QuancyG",
@@ -44,6 +55,12 @@
     "description": "An easy and proven way to build good habits and break bad ones.",
     "site": "Amazon"
   },
+  "https://www.bbc.com/future/article/20260715-how-period-trackers-share-womens-private-details": {
+    "title": "How period trackers share your private details",
+    "description": "Some apps are sharing users' health data. New research uncovers which apps lock down your privacy, and which don't.",
+    "site": "bbc.com",
+    "image": "https://ychef.files.bbci.co.uk/624x351/p0nyzvlm.jpg"
+  },
   "https://www.concept2.com/": {
     "title": "Concept2 | The Standard in Rowing & Exercise Since 1976",
     "description": "Since 1976, Concept2 has set the standard in rowing, gym, and exercise equipment. Shop the durable RowErg, SkiErg, and BikeErg directly from the manufacturer.",
@@ -54,6 +71,11 @@
     "title": "Cornell University",
     "description": "Cornell University is a private research university that provides an exceptional education for undergraduates and graduate and professional students. Cornell's colleges and schools encompass more than 100 fields of stud…",
     "site": "Cornell University"
+  },
+  "https://www.renpy.org/": {
+    "title": "The Ren'Py Visual Novel Engine",
+    "description": "",
+    "site": "renpy.org"
   },
   "https://www.wsj.com/podcasts/minute-briefing": {
     "title": "WSJ Minute Briefing",

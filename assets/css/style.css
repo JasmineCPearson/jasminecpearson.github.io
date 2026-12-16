@@ -193,7 +193,7 @@ h1, h2, h3, h4 { line-height: 1.25; color: var(--primary); }
 .post-content .post-icon { float: right; margin: 0 0 12px 20px; }
 .post-content .post-icon img { width: 140px; height: auto; margin: 0; background: #fff; border-radius: 12px; }
 @media (max-width: 600px) { .post-content .post-icon img { width: 100px; } }
-.post-content img { margin: 20px auto; border-radius: 4px; }
+.post-content img { margin: 20px auto; border-radius: 4px; height: auto; }
 .post-content figure { margin: 24px 0; }
 .post-content figcaption { text-align: center; color: var(--secondary); font-size: 15px; }
 .post-content .gallery img { margin: 0; }
